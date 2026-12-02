@@ -91,7 +91,7 @@ describe('ShellRail interactions', () => {
     expect(appState.setMobileOpen).toHaveBeenCalledWith(false)
   })
 
-  it('renders the Qimu workspace switcher and toggles dynamic aurora backdrop preference', async () => {
+  it('keeps the sidebar focused on navigation and toggles dynamic aurora backdrop preference', async () => {
     localStorage.removeItem('shell_ambient_backdrop')
     appState.sidebarCollapsed = false
     wrapper = mount(ShellRail, {
@@ -99,10 +99,7 @@ describe('ShellRail interactions', () => {
       global: { stubs: { RouterLink: { template: '<a v-bind="$attrs"><slot /></a>' }, Icon: true } },
     })
 
-    const switcher = wrapper.get('[data-testid="workspace-switcher"]')
-    const qimuLink = switcher.get('a')
-    expect(qimuLink.attributes('href')).toBe('https://qimu.code1024.cc/')
-    expect(qimuLink.text()).toContain('nav.workspaceQimu')
+    expect(wrapper.find('[data-testid="workspace-switcher"]').exists()).toBe(false)
 
     const toggle = wrapper.get('[data-testid="ambient-backdrop-toggle"]')
     expect(toggle.attributes('aria-pressed')).toBe('true')
